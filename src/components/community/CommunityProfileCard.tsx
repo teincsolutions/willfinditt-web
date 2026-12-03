@@ -32,7 +32,7 @@ export function CommunityProfileCard({ compact = false }: { compact?: boolean })
       <div className="rounded-2xl border border-border-custom bg-surface p-5">
         <h2 className="text-lg font-bold">Your community</h2>
         <p className="mt-1 text-sm text-text-gray">
-          Sign in to post notices, report lost items and manage your community
+          Sign in to post events & notices, report lost items and manage your community
           profile.
         </p>
         <Link

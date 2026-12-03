@@ -46,7 +46,7 @@ function NoticesList({
         <div>
           <h1 className="text-2xl md:text-3xl font-bold">Events & Notices</h1>
           <p className="text-text-gray">
-            Funerals, memorials, obituaries and other notices.
+            Funerals, memorials, obituaries and other events and notices.
           </p>
         </div>
         {!readOnly && (
@@ -54,7 +54,7 @@ function NoticesList({
             href="/post/notice"
             className="px-5 py-2.5 rounded-lg bg-primary text-white font-semibold hover:opacity-90"
           >
-            Post a notice
+            Post Events & Notices
           </Link>
         )}
       </div>

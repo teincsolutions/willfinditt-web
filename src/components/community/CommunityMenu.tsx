@@ -124,7 +124,7 @@ export function CommunityMenu() {
                   <SectionCard
                     href="/notices"
                     title="Events & Notices"
-                    description="Funerals, memorials, obituaries and other notices."
+                    description="Funerals, memorials, obituaries and other events and notices."
                     icon={<NoticesIcon />}
                     onNavigate={close}
                   />
@@ -181,7 +181,7 @@ export function CommunityMenu() {
                       onClick={close}
                       className="block rounded-lg px-3 py-2 text-sm text-text-gray hover:bg-background hover:text-primary"
                     >
-                      Post a notice
+                      Post Events & Notices
                     </Link>
                   ) : null}
                   {canPost(lostFound) ? (

@@ -15,11 +15,11 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: 'Events & Notices',
     description:
-      'Funerals, memorials, obituaries and other notices in Ghana on WillfindITT.',
+      'Funerals, memorials, obituaries and other events and notices in Ghana on WillfindITT.',
     alternates: { canonical: '/notices' },
     openGraph: {
       title: 'Events & Notices - WillfindITT',
-      description: 'Funerals, memorials, obituaries and other notices.',
+      description: 'Funerals, memorials, obituaries and other events and notices.',
       url: '/notices',
       type: 'website',
     },

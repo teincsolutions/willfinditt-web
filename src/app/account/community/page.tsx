@@ -386,7 +386,7 @@ export default function CommunityProfilePage() {
         </div>
         {activeTab === 'notices' && canEditNotices ? (
           <Link href="/post/notice" className="text-sm font-semibold text-primary">
-            Post a notice
+            Post Events & Notices
           </Link>
         ) : null}
         {activeTab === 'lost-found' && canEditLost ? (
@@ -410,7 +410,7 @@ export default function CommunityProfilePage() {
               </p>
               {canEditNotices ? (
                 <Link href="/post/notice" className="mt-4 inline-flex rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white">
-                  Post a notice
+                  Post Events & Notices
                 </Link>
               ) : null}
             </div>

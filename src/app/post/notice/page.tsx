@@ -251,7 +251,7 @@ function NoticeForm({
   return (
     <form onSubmit={submit} className="space-y-5">
       <h1 className="text-2xl font-bold">
-        {existing ? 'Edit notice' : 'Post a notice'}
+        {existing ? 'Edit notice' : 'Post Events & Notices'}
       </h1>
 
       <Field label="Type of notice">

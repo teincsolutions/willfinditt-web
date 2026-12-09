@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { Category } from '@/types/category';
 import { useLocation } from '@/contexts/LocationContext';
@@ -22,6 +23,8 @@ export const MobileDrawer = ({
   const { user, isAuthenticated, logout } = useAuth();
   const { selectedCountry, setSelectedCountry, countries } = useLocation();
   const sellHref = useSellHref();
+  // Parent category whose subcategories are open in the list below.
+  const [expandedId, setExpandedId] = useState<string | null>(null);
 
   return (
     <>
@@ -271,13 +274,14 @@ export const MobileDrawer = ({
               Browse Categories
             </h3>
             <ul className="space-y-1">
-              {categories.map((category) => (
-                <li key={category.id}>
-                  <Link
-                    href={`/category/${category.slug}?categoryId=${category.id}`}
-                    onClick={onClose}
-                    className="flex items-center gap-3 px-3 py-3 rounded-xl text-text hover:bg-background transition-colors"
-                  >
+              {categories.map((category) => {
+                const subcategories = category.children ?? [];
+                const hasSubcategories = subcategories.length > 0;
+                const isExpanded = expandedId === category.id;
+                const rowClass =
+                  'flex w-full items-center gap-3 px-3 py-3 rounded-xl text-left text-text hover:bg-background transition-colors';
+                const row = (
+                  <>
                     {category.icon ? (
                       <OptimizedImage
                         src={category.icon}
@@ -307,10 +311,11 @@ export const MobileDrawer = ({
                       {category.name}
                     </span>
                     <svg
-                      className="w-4 h-4 text-text-light-gray"
+                      className={`w-4 h-4 text-text-light-gray transition-transform ${isExpanded ? 'rotate-90' : ''}`}
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
+                      aria-hidden="true"
                     >
                       <path
                         strokeLinecap="round"
@@ -319,9 +324,60 @@ export const MobileDrawer = ({
                         d="M9 5l7 7-7 7"
                       />
                     </svg>
-                  </Link>
-                </li>
-              ))}
+                  </>
+                );
+                return (
+                  <li key={category.id}>
+                    {/* A parent opens its subcategories first, as the
+                        desktop All Categories menu does. */}
+                    {hasSubcategories ? (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setExpandedId(isExpanded ? null : category.id)
+                        }
+                        aria-expanded={isExpanded}
+                        className={rowClass}
+                      >
+                        {row}
+                      </button>
+                    ) : (
+                      <Link
+                        href={`/category/${category.slug}?categoryId=${category.id}`}
+                        onClick={onClose}
+                        className={rowClass}
+                      >
+                        {row}
+                      </Link>
+                    )}
+                    {hasSubcategories && isExpanded ? (
+                      <ul className="ml-7 mb-1 space-y-0.5 border-l border-border-custom pl-3">
+                        <li>
+                          <Link
+                            href={`/category/${category.slug}?categoryId=${category.id}`}
+                            onClick={onClose}
+                            className="block rounded-lg px-3 py-2 text-sm font-semibold text-primary hover:bg-background"
+                          >
+                            All in{' '}
+                            <span className="capitalize">{category.name}</span>
+                          </Link>
+                        </li>
+                        {subcategories.map((sub) => (
+                          <li key={sub.id}>
+                            <Link
+                              href={`/category/${sub.slug}?categoryId=${sub.id}`}
+                              onClick={onClose}
+                              className="block rounded-lg px-3 py-2 text-sm capitalize text-text hover:bg-background"
+                            >
+                              {sub.name}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>

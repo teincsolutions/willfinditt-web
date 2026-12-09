@@ -14,6 +14,7 @@ import { useUnreadCount } from '@/hooks/useNotifications';
 import { useChatUnreadCount } from '@/hooks/useChat';
 import { useSellHref } from '@/hooks/useCommunity';
 import { CommunityMenu } from '@/components/community/CommunityMenu';
+import { MobileCommunityButton } from '@/components/community/MobileCommunityButton';
 import { OptimizedImage } from '@/components/OptimizedImage';
 
 export const Header = () => {
@@ -505,6 +506,11 @@ export const Header = () => {
           {/* Mobile Search Bar */}
           <div className="md:hidden pb-3">
             <SearchBar />
+          </div>
+
+          {/* Community on phones/tablets (the desktop bar below is hidden) */}
+          <div className="lg:hidden pb-3 empty:hidden">
+            <MobileCommunityButton />
           </div>
 
           {/* Desktop Category Navigation Bar */}

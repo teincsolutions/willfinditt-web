@@ -182,7 +182,7 @@ export function CommunityHubClient({ initialFlags }: { initialFlags?: SectionFla
                     Be the first to post a funeral, memorial or obituary notice.
                   </p>
                   <Link href="/post/notice" className="mt-4 inline-flex rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white">
-                    Post a notice
+                    Post Events & Notices
                   </Link>
                 </div>
               ) : (
@@ -274,7 +274,7 @@ export function CommunityHubClient({ initialFlags }: { initialFlags?: SectionFla
             <h2 className="text-sm font-bold text-text">Quick post</h2>
             <div className="mt-3 space-y-2">
               <Link href="/post/notice" className="block rounded-lg border border-border-custom px-3 py-2 text-sm font-semibold text-text hover:border-primary hover:text-primary">
-                Post a notice
+                Post Events & Notices
               </Link>
               <Link href="/post/lost-found" className="block rounded-lg border border-border-custom px-3 py-2 text-sm font-semibold text-text hover:border-primary hover:text-primary">
                 Post lost or found

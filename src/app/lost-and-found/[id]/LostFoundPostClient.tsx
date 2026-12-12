@@ -13,6 +13,24 @@ import { ShareButton } from '@/components/community/ShareButton';
 import { lostFoundApi } from '@/services/community.service';
 import type { LostFoundPost, SectionFlag } from '@/types/community';
 
+function Photo({ url }: { url?: string | null }) {
+  return (
+    <a
+      href={url ?? undefined}
+      target="_blank"
+      rel="noopener noreferrer"
+      title="Open full size"
+    >
+      <img
+        src={url ?? undefined}
+        referrerPolicy="no-referrer"
+        alt=""
+        className="w-full aspect-square object-cover rounded-lg bg-background-primary hover:opacity-90 transition-opacity"
+      />
+    </a>
+  );
+}
+
 function Detail({
   post,
   readOnly,
@@ -22,6 +40,10 @@ function Detail({
 }) {
   const lost = post.kind === 'LOST';
   const resolved = post.resolved;
+  // Up to two photos at the top, the rest below the text (as on notices).
+  const photos = post.images.filter((img) => img.url);
+  const topPhotos = photos.slice(0, 2);
+  const morePhotos = photos.slice(2);
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -47,16 +69,12 @@ function Detail({
           <h1 className="text-2xl md:text-3xl font-bold mt-2">{post.title}</h1>
         </div>
 
-        {post.images.length > 0 && (
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            {post.images.map((img) => (
-              <img
-                key={img.sortOrder}
-                src={img.url ?? undefined}
-                referrerPolicy="no-referrer"
-                alt=""
-                className="w-full aspect-square object-cover rounded-lg bg-background-primary"
-              />
+        {topPhotos.length > 0 && (
+          <div
+            className={`grid gap-4 ${topPhotos.length > 1 ? 'grid-cols-2' : 'grid-cols-1 max-w-md'}`}
+          >
+            {topPhotos.map((img) => (
+              <Photo key={img.sortOrder} url={img.url} />
             ))}
           </div>
         )}
@@ -79,6 +97,14 @@ function Detail({
         )}
 
         <p className="whitespace-pre-wrap leading-relaxed">{post.body}</p>
+
+        {morePhotos.length > 0 && (
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            {morePhotos.map((img) => (
+              <Photo key={img.sortOrder} url={img.url} />
+            ))}
+          </div>
+        )}
       </article>
 
       <aside className="space-y-4">

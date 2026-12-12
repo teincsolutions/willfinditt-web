@@ -8,6 +8,7 @@ import { CityPicker } from '@/components/community/CityPicker';
 import { CommunitySearch } from '@/components/community/CommunitySearch';
 import { useLostFound, useLostFoundFormConfig } from '@/hooks/useCommunity';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
+import { useUrlFilter } from '@/hooks/useUrlFilter';
 import type {
   CursorPage,
   LostFoundKind,
@@ -34,7 +35,7 @@ function LostFoundList({
   const search = debouncedQ.trim().length >= 2 ? debouncedQ.trim() : undefined;
   const [city, setCity] = useState('');
   // Categories are admin-managed; chips show the active ones.
-  const [category, setCategory] = useState('');
+  const [category, setCategory] = useUrlFilter('category');
   const { data: config } = useLostFoundFormConfig();
   const query = useLostFound(
     {

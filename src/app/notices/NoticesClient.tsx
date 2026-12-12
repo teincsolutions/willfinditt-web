@@ -8,6 +8,7 @@ import { CityPicker } from '@/components/community/CityPicker';
 import { CommunitySearch } from '@/components/community/CommunitySearch';
 import { useNoticeFormConfig, useNotices } from '@/hooks/useCommunity';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
+import { useUrlFilter } from '@/hooks/useUrlFilter';
 import type {
   CursorPage,
   EventPost,
@@ -22,7 +23,7 @@ function NoticesList({
   readOnly: boolean;
   initialPage?: CursorPage<EventPost>;
 }) {
-  const [eventType, setEventType] = useState<EventType | ''>('');
+  const [eventType, setEventType] = useUrlFilter('type');
   const [q, setQ] = useState('');
   const debouncedQ = useDebouncedValue(q);
   const search = debouncedQ.trim().length >= 2 ? debouncedQ.trim() : undefined;

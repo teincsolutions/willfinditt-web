@@ -116,8 +116,8 @@ export function CommunityHubClient({ initialFlags }: { initialFlags?: SectionFla
               </p>
               <h1 className="text-3xl font-black text-text md:text-4xl">Community</h1>
               <p className="mt-2 text-text-gray">
-                Browse funeral notices, help a lost item get home, and meet the
-                people behind the posts.
+                Browse events and notices, help a lost item get home, and meet
+                the people behind the posts.
               </p>
             </div>
           </div>

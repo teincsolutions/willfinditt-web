@@ -4,8 +4,85 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useSections } from '@/hooks/useCommunity';
+import { useCommunityNav } from '@/hooks/useCommunityNav';
 
 const canBrowse = (state?: string) => state === 'ON' || state === 'READ_ONLY';
+
+const linkClass =
+  'block rounded-lg px-3 py-2 text-sm font-medium text-text hover:bg-background-primary hover:text-primary';
+
+/** Sections that open to their types, like parent categories in the menu. */
+function SectionLinks({ onNavigate }: { onNavigate: () => void }) {
+  const sections = useCommunityNav();
+  const [expandedKey, setExpandedKey] = useState<string | null>(null);
+
+  return (
+    <>
+      {sections.map((section) => {
+        if (section.types.length === 0) {
+          return (
+            <Link
+              key={section.key}
+              href={section.href}
+              onClick={onNavigate}
+              className={linkClass}
+            >
+              {section.title}
+            </Link>
+          );
+        }
+        const isExpanded = expandedKey === section.key;
+        return (
+          <div key={section.key}>
+            <button
+              type="button"
+              onClick={() => setExpandedKey(isExpanded ? null : section.key)}
+              aria-expanded={isExpanded}
+              className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-medium text-text hover:bg-background-primary hover:text-primary"
+            >
+              {section.title}
+              <svg
+                className={`h-4 w-4 text-text-light-gray transition-transform ${isExpanded ? 'rotate-90' : ''}`}
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="m9 5 7 7-7 7"
+                />
+              </svg>
+            </button>
+            {isExpanded ? (
+              <div className="ml-3 border-l border-border-custom pl-2">
+                <Link
+                  href={section.href}
+                  onClick={onNavigate}
+                  className={`${linkClass} font-semibold text-primary`}
+                >
+                  All in {section.title}
+                </Link>
+                {section.types.map((type) => (
+                  <Link
+                    key={type.href}
+                    href={type.href}
+                    onClick={onNavigate}
+                    className={linkClass}
+                  >
+                    {type.label}
+                  </Link>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        );
+      })}
+    </>
+  );
+}
 
 /**
  * Mobile-web Community block: one expandable menu item instead of several
@@ -68,33 +145,7 @@ export function CommunityDrawerSection({ onNavigate }: { onNavigate?: () => void
 
       {open ? (
         <div id="drawer-community-links" className="ml-6 space-y-1 border-l border-border-custom pl-3 pb-1">
-          {canBrowse(notices) ? (
-            <Link
-              href="/notices"
-              onClick={close}
-              className="block rounded-lg px-3 py-2 text-sm font-medium text-text hover:bg-background-primary hover:text-primary"
-            >
-              Events &amp; Notices
-            </Link>
-          ) : null}
-          {canBrowse(lostFound) ? (
-            <Link
-              href="/lost-and-found"
-              onClick={close}
-              className="block rounded-lg px-3 py-2 text-sm font-medium text-text hover:bg-background-primary hover:text-primary"
-            >
-              Lost &amp; Found
-            </Link>
-          ) : null}
-          {dating === 'ON' ? (
-            <Link
-              href="/dating"
-              onClick={close}
-              className="block rounded-lg px-3 py-2 text-sm font-medium text-text hover:bg-background-primary hover:text-primary"
-            >
-              Dating
-            </Link>
-          ) : null}
+          <SectionLinks onNavigate={close} />
           {isAuthenticated ? (
             <Link
               href="/account/community"

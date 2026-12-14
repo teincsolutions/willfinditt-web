@@ -85,26 +85,28 @@ export const MegaMenu = ({ categories, isOpen, onClose }: MegaMenuProps) => {
               </h3>
               <div className="relative">
                 {canScrollUp && (
-                  <button
-                    type="button"
-                    aria-label="Show earlier categories"
-                    onClick={() => scrollList(-1)}
-                    className="absolute top-0 left-0 right-2 z-10 flex justify-center pt-1 pb-6 bg-gradient-to-b from-background via-background/90 to-transparent rounded-t-2xl text-primary hover:text-text"
-                  >
-                    <svg
-                      className="w-5 h-5"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
+                  <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-center rounded-t-2xl bg-gradient-to-b from-background via-background/90 to-transparent pt-1 pb-6">
+                    <button
+                      type="button"
+                      aria-label="Show earlier categories"
+                      onClick={() => scrollList(-1)}
+                      className="pointer-events-auto rounded-full bg-background/90 p-1 text-primary shadow-sm hover:text-text"
                     >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2.5}
-                        d="M5 15l7-7 7 7"
-                      />
-                    </svg>
-                  </button>
+                      <svg
+                        className="w-5 h-5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2.5}
+                          d="M5 15l7-7 7 7"
+                        />
+                      </svg>
+                    </button>
+                  </div>
                 )}
                 <ul
                   ref={listRef}
@@ -160,29 +162,31 @@ export const MegaMenu = ({ categories, isOpen, onClose }: MegaMenuProps) => {
                   ))}
                 </ul>
                 {canScrollDown && (
-                  <button
-                    type="button"
-                    aria-label="Show more categories"
-                    onClick={() => scrollList(1)}
-                    className="absolute bottom-0 left-0 right-2 z-10 flex flex-col items-center pt-8 pb-1 bg-gradient-to-t from-background via-background/90 to-transparent rounded-b-2xl text-primary hover:text-text"
-                  >
-                    <span className="text-xs font-semibold">
-                      More categories
-                    </span>
-                    <svg
-                      className="w-5 h-5"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center rounded-b-2xl bg-gradient-to-t from-background via-background/90 to-transparent pt-8 pb-1">
+                    <button
+                      type="button"
+                      aria-label="Show more categories"
+                      onClick={() => scrollList(1)}
+                      className="pointer-events-auto flex flex-col items-center rounded-full bg-background/90 px-3 py-1 text-primary shadow-sm hover:text-text"
                     >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2.5}
-                        d="M19 9l-7 7-7-7"
-                      />
-                    </svg>
-                  </button>
+                      <span className="text-xs font-semibold">
+                        More categories
+                      </span>
+                      <svg
+                        className="w-5 h-5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2.5}
+                          d="M19 9l-7 7-7-7"
+                        />
+                      </svg>
+                    </button>
+                  </div>
                 )}
               </div>
             </div>

@@ -4,6 +4,10 @@ import Link from 'next/link';
 import { useState, type ReactNode } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useSections } from '@/hooks/useCommunity';
+import {
+  useCommunityNav,
+  type CommunityNavSection,
+} from '@/hooks/useCommunityNav';
 
 const canBrowse = (state?: string) => state === 'ON' || state === 'READ_ONLY';
 const canPost = (state?: string) => state === 'ON';
@@ -32,37 +36,110 @@ function PeopleIcon({ className = 'h-5 w-5' }: { className?: string }) {
   );
 }
 
-function SectionCard({
-  href,
-  title,
-  description,
-  icon,
-  onNavigate,
-}: {
-  href: string;
-  title: string;
-  description: string;
-  icon: ReactNode;
-  onNavigate: () => void;
-}) {
+const SECTION_ICONS: Record<CommunityNavSection['key'], ReactNode> = {
+  event_notices: <NoticesIcon />,
+  lost_found: <LostFoundIcon />,
+  dating: <PeopleIcon />,
+};
+
+/**
+ * Sections on the left and the types of the active one on the right, the
+ * same arrangement as All Categories. Rendered only while the menu is open.
+ */
+function BrowsePanel({ onNavigate }: { onNavigate: () => void }) {
+  const sections = useCommunityNav();
+  const [activeKey, setActiveKey] = useState<string | null>(null);
+  const active =
+    sections.find((section) => section.key === activeKey) ?? sections[0];
+
+  if (!active) return null;
+
   return (
-    <Link
-      href={href}
-      onClick={onNavigate}
-      className="group rounded-xl border border-transparent p-3 transition-colors hover:border-border-custom hover:bg-background-primary"
-    >
-      <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-primaryLight text-primary">
-        {icon}
+    <>
+      <div className="w-60 flex-shrink-0 border-r border-border-custom bg-background-primary/40 p-3">
+        <p className="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-text-light-gray">
+          Community
+        </p>
+        <ul className="space-y-1">
+          {sections.map((section) => {
+            const isActive = section.key === active.key;
+            return (
+              <li key={section.key}>
+                <Link
+                  href={section.href}
+                  onClick={onNavigate}
+                  onMouseEnter={() => setActiveKey(section.key)}
+                  onFocus={() => setActiveKey(section.key)}
+                  className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold transition-colors ${
+                    isActive
+                      ? 'bg-background text-primary shadow-sm ring-1 ring-border-custom'
+                      : 'text-text-gray hover:text-text'
+                  }`}
+                >
+                  <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-primaryLight text-primary">
+                    {SECTION_ICONS[section.key]}
+                  </span>
+                  <span className="flex-1">{section.title}</span>
+                  <svg
+                    className={`h-4 w-4 ${isActive ? 'opacity-100' : 'opacity-0'}`}
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2.5}
+                      d="m9 5 7 7-7 7"
+                    />
+                  </svg>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        <Link
+          href="/community"
+          onClick={onNavigate}
+          className="mt-2 block border-t border-border-custom px-3 pt-3 text-sm font-semibold text-text hover:text-primary"
+        >
+          Community home
+        </Link>
       </div>
-      <p className="font-bold text-text group-hover:text-primary">{title}</p>
-      <p className="mt-0.5 text-xs leading-relaxed text-text-gray">{description}</p>
-      <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-primary">
-        Browse
-        <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="m9 5 7 7-7 7" />
-        </svg>
-      </span>
-    </Link>
+
+      <div className="min-w-0 flex-1 p-5">
+        <div className="mb-4 flex items-start justify-between gap-4 border-b border-border-custom pb-4">
+          <div>
+            <p className="text-xl font-black text-text">{active.title}</p>
+            <p className="mt-0.5 text-xs leading-relaxed text-text-gray">
+              {active.description}
+            </p>
+          </div>
+          <Link
+            href={active.href}
+            onClick={onNavigate}
+            className="flex-shrink-0 rounded-full bg-primary px-4 py-2 text-xs font-bold text-white hover:opacity-90"
+          >
+            View all
+          </Link>
+        </div>
+        {active.types.length > 0 ? (
+          <div className="grid grid-cols-2 gap-2">
+            {active.types.map((type) => (
+              <Link
+                key={type.href}
+                href={type.href}
+                onClick={onNavigate}
+                className="rounded-xl border border-border-custom/50 px-3 py-3 text-sm font-semibold text-text transition-colors hover:border-primary/40 hover:bg-background-primary hover:text-primary"
+              >
+                {type.label}
+              </Link>
+            ))}
+          </div>
+        ) : null}
+      </div>
+    </>
   );
 }
 
@@ -87,8 +164,10 @@ export function CommunityMenu() {
   const close = () => setOpen(false);
 
   return (
+    // Not `relative`: the panel hangs from the nav bar, like All Categories,
+    // so it stays on screen at every desktop width.
     <div
-      className="relative py-2"
+      className="py-2"
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
     >
@@ -113,56 +192,11 @@ export function CommunityMenu() {
       </button>
 
       {open ? (
-        <div className="absolute left-0 top-full z-50 mt-1 w-[760px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-border-custom bg-background shadow-2xl">
+        <div className="absolute right-0 top-full z-50 -mt-2 w-[860px] max-w-full xl:left-0 xl:right-auto overflow-hidden rounded-2xl border border-border-custom bg-background shadow-2xl">
           <div className="flex">
-            <div className="flex-1 p-3">
-              <p className="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-text-light-gray">
-                Browse community
-              </p>
-              <div className="grid grid-cols-2 gap-1">
-                {canBrowse(notices) ? (
-                  <SectionCard
-                    href="/notices"
-                    title="Events & Notices"
-                    description="Funerals, memorials, obituaries and other events and notices."
-                    icon={<NoticesIcon />}
-                    onNavigate={close}
-                  />
-                ) : null}
-                {canBrowse(lostFound) ? (
-                  <SectionCard
-                    href="/lost-and-found"
-                    title="Lost & Found"
-                    description="Lost something? Found something? Help it get home."
-                    icon={<LostFoundIcon />}
-                    onNavigate={close}
-                  />
-                ) : null}
-                {dating === 'ON' ? (
-                  <SectionCard
-                    href="/dating"
-                    title="Dating"
-                    description="A private, verified space. Login required."
-                    icon={<PeopleIcon />}
-                    onNavigate={close}
-                  />
-                ) : null}
-              </div>
-              <div className="mt-2 border-t border-border-custom pt-2">
-                <Link
-                  href="/community"
-                  onClick={close}
-                  className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-semibold text-text hover:bg-background-primary hover:text-primary"
-                >
-                  Community home
-                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="m9 5 7 7-7 7" />
-                  </svg>
-                </Link>
-              </div>
-            </div>
+            <BrowsePanel onNavigate={close} />
 
-            <div className="w-60 border-l border-border-custom bg-background-primary/30 p-3">
+            <div className="w-52 flex-shrink-0 border-l border-border-custom bg-background-primary/30 p-3">
               <p className="px-1 pb-2 text-[11px] font-bold uppercase tracking-wider text-text-light-gray">
                 My community
               </p>

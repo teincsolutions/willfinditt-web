@@ -20,6 +20,11 @@ import {
   inputClass,
   toLocalInput,
 } from '@/components/community/form';
+import {
+  ExtraFieldInputs,
+  extraPayload,
+  toExtraValues,
+} from '@/components/community/ExtraFields';
 import { useAuth } from '@/contexts/AuthContext';
 import { useMyKey, useNoticeFormConfig } from '@/hooks/useCommunity';
 import { apiError, noticesApi } from '@/services/community.service';
@@ -199,13 +204,11 @@ function NoticeForm({
   const [deceased, setDeceased] = useState<UploadedImage[]>(pick('DECEASED_PHOTO'));
   const [poster, setPoster] = useState<UploadedImage[]>(pick('POSTER'));
   const [gallery, setGallery] = useState<UploadedImage[]>(pick('GALLERY'));
+  const [extra, setExtra] = useState(() => toExtraValues(existing?.extraDetails));
   const [busy, setBusy] = useState(false);
 
-  const roles =
-    config?.eventTypes.find((t) => t.value === eventType)?.imageRoles ?? [
-      'POSTER',
-      'GALLERY',
-    ];
+  const type = config?.eventTypes.find((t) => t.value === eventType);
+  const roles = type?.imageRoles ?? ['POSTER', 'GALLERY'];
   const allows = (r: ImageRole) => roles.includes(r);
 
   const submit = async (e: React.FormEvent) => {
@@ -234,6 +237,7 @@ function NoticeForm({
       cityId: cityId || undefined,
       visibility,
       images,
+      extraValues: extraPayload(type?.extraFields, extra),
     };
     try {
       const saved = existing
@@ -244,6 +248,10 @@ function NoticeForm({
       router.push(`/notices/${saved.id}`);
     } catch (error) {
       toast.error(apiError(error, 'Could not save the notice'));
+      // An admin may have just changed this type's fields.
+      queryClient.invalidateQueries({
+        queryKey: ['community', 'notices', 'form-config'],
+      });
       setBusy(false);
     }
   };
@@ -317,6 +325,12 @@ function NoticeForm({
         value={cityId}
         initialName={existing?.city?.name}
         onChange={setCityId}
+      />
+
+      <ExtraFieldInputs
+        fields={type?.extraFields}
+        values={extra}
+        onChange={setExtra}
       />
 
       {allows('DECEASED_PHOTO') && (

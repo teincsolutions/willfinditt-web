@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title: 'Community - WillfindITT',
       description:
-        'Funeral notices, lost & found and community profiles across Ghana.',
+        'Events & notices, lost & found and community profiles across Ghana.',
       url: '/community',
       type: 'website',
     },

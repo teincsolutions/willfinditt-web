@@ -32,7 +32,7 @@ export function useCommunityNav(): CommunityNavSection[] {
       key: 'event_notices',
       title: 'Events & Notices',
       description:
-        'Funerals, memorials, obituaries and other events and notices.',
+        'Weddings, funerals, memorials, obituaries and other events and notices.',
       href: '/notices',
       types: (noticeConfig?.eventTypes ?? []).map((type) => ({
         label: type.label,

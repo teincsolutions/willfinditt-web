@@ -179,7 +179,7 @@ export function CommunityHubClient({ initialFlags }: { initialFlags?: SectionFla
                     {search ? 'No notices match your search.' : 'No notices yet.'}
                   </p>
                   <p className="mt-1 text-sm text-text-gray">
-                    Be the first to post a funeral, memorial or obituary notice.
+                    Be the first to post a wedding, funeral or other event or notice.
                   </p>
                   <Link href="/post/notice" className="mt-4 inline-flex rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white">
                     Post Events & Notices

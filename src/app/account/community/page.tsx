@@ -406,7 +406,7 @@ export default function CommunityProfilePage() {
             <div className="rounded-xl border border-dashed border-border-custom py-12 text-center">
               <p className="font-semibold text-text">You haven&apos;t posted any notices yet.</p>
               <p className="mt-1 text-sm text-text-gray">
-                Post a funeral, memorial, obituary or other notice.
+                Post a wedding, funeral, memorial, obituary or other event or notice.
               </p>
               {canEditNotices ? (
                 <Link href="/post/notice" className="mt-4 inline-flex rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white">

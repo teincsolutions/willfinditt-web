@@ -78,10 +78,11 @@ function LostFoundForm({
       category,
       title: title.trim(),
       body: body.trim(),
-      place: place.trim() || undefined,
-      happenedAt: fromLocalInput(happenedAt),
-      cityId: cityId || undefined,
-      phone: phone.trim() || undefined,
+      // null clears a detail on edit; leaving it out would keep the old one.
+      place: place.trim() || null,
+      happenedAt: fromLocalInput(happenedAt) ?? null,
+      cityId: cityId || null,
+      phone: phone.trim() || null,
       posterName: posterName.trim(),
       images: images.map((i) => i.assetId),
     };

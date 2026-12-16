@@ -229,9 +229,10 @@ function NoticeForm({
       eventType,
       title: title.trim(),
       body: body.trim(),
-      eventAt: fromLocalInput(eventAt),
-      venue: venue.trim() || undefined,
-      cityId: cityId || undefined,
+      // null clears a detail on edit; leaving it out would keep the old one.
+      eventAt: fromLocalInput(eventAt) ?? null,
+      venue: venue.trim() || null,
+      cityId: cityId || null,
       visibility,
       images,
     };

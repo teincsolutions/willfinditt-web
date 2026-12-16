@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element -- upload bucket images */
 import Link from 'next/link';
 import { format } from 'date-fns';
+import { ExtraDetailsList } from '@/components/community/ExtraFields';
 import { SectionGate } from '@/components/community/SectionGate';
 import { noticeTypeLabel } from '@/components/community/Cards';
 import { ShareButton } from '@/components/community/ShareButton';
@@ -84,6 +85,8 @@ function NoticeDetail({
             )}
           </div>
         )}
+
+        <ExtraDetailsList details={post.extraDetails} />
 
         <p className="whitespace-pre-wrap leading-relaxed">{post.body}</p>
 

@@ -20,6 +20,11 @@ import {
   inputClass,
   toLocalInput,
 } from '@/components/community/form';
+import {
+  ExtraFieldInputs,
+  extraPayload,
+  toExtraValues,
+} from '@/components/community/ExtraFields';
 import { useAuth } from '@/contexts/AuthContext';
 import { apiError, lostFoundApi } from '@/services/community.service';
 import { useLostFoundFormConfig, useMyKey } from '@/hooks/useCommunity';
@@ -68,6 +73,10 @@ function LostFoundForm({
   const [listing, setListing] = useState<ListingPeriodInput>({
     listingDays: config?.listing.defaultDays ?? 30,
   });
+  const [extra, setExtra] = useState(() => toExtraValues(existing?.extraDetails));
+  const extraFields = config?.categories.find(
+    (c) => c.value === category
+  )?.extraFields;
   const [busy, setBusy] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
@@ -84,6 +93,7 @@ function LostFoundForm({
       phone: phone.trim() || undefined,
       posterName: posterName.trim(),
       images: images.map((i) => i.assetId),
+      extraValues: extraPayload(extraFields, extra),
     };
     try {
       const saved = existing
@@ -94,6 +104,10 @@ function LostFoundForm({
       router.push(`/lost-and-found/${saved.id}`);
     } catch (error) {
       toast.error(apiError(error, 'Could not save the post'));
+      // An admin may have just changed this category's fields.
+      queryClient.invalidateQueries({
+        queryKey: ['community', 'lost-found', 'form-config'],
+      });
       setBusy(false);
     }
   };
@@ -192,6 +206,11 @@ function LostFoundForm({
         value={cityId}
         initialName={existing?.city?.name}
         onChange={setCityId}
+      />
+      <ExtraFieldInputs
+        fields={extraFields}
+        values={extra}
+        onChange={setExtra}
       />
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Field

@@ -47,7 +47,7 @@ function NoticesList({
         <div>
           <h1 className="text-2xl md:text-3xl font-bold">Events & Notices</h1>
           <p className="text-text-gray">
-            Funerals, memorials, obituaries and other events and notices.
+            Weddings, funerals, memorials, obituaries and other events and notices.
           </p>
         </div>
         {!readOnly && (

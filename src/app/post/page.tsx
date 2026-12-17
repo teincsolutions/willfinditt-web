@@ -25,7 +25,7 @@ export default async function PostChooserPage() {
     {
       href: '/post/notice',
       title: 'Events & Notices',
-      text: 'Funerals, memorials, obituaries and other events and notices.',
+      text: 'Weddings, funerals, memorials, obituaries and other events and notices.',
       show: notices,
     },
     {
